@@ -1,0 +1,18 @@
+{
+  "service_name": "billing-worker",
+  "executable": "python3",
+  "entrypoint": "workload/main.py",
+  "default_replicas": 2,
+  "min_replicas": 1,
+  "max_replicas": 10,
+  "autoscale": {
+    "enabled": true,
+    "cpu_threshold_up": 75.0,
+    "cpu_threshold_down": 20.0
+  },
+  "env": {
+    "APP_ENV": "production",
+    "DB_DSN": "postgres://internal-db.local:5432/app",
+    "SIMULATED_LOAD": "35"
+  }
+}
